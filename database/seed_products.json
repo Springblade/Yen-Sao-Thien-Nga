@@ -1,0 +1,45 @@
+[
+  {
+    "id": "nest100",
+    "name": "Yến sào loại 1",
+    "weight": "100gr",
+    "price": 3200000,
+    "tag": "Cao cấp",
+    "emoji": "🪺",
+    "image": "/images/nest100.jpg"
+  },
+  {
+    "id": "nest50",
+    "name": "Yến sào loại 1",
+    "weight": "50gr",
+    "price": 1600000,
+    "tag": "Được yêu thích",
+    "emoji": "🪺",
+    "image": "/images/nest50.jpg"
+  },
+  {
+    "id": "fresh100",
+    "name": "Yến tươi",
+    "weight": "100gr",
+    "price": 500000,
+    "tag": "Tươi ngon",
+    "emoji": "🤍",
+    "image": "/images/fresh100.jpg"
+  },
+  {
+    "id": "stew50",
+    "name": "Hũ yến chưng tươi",
+    "weight": "50gr / hũ",
+    "price": 50000,
+    "tag": "5 hương vị",
+    "emoji": "🍯",
+    "image": "/images/stew50.png",
+    "flavors": [
+      "Gừng hạt chia",
+      "Táo đỏ nhãn sen",
+      "Lá dứa",
+      "Đông trùng hạ thảo",
+      "Saffron"
+    ]
+  }
+]

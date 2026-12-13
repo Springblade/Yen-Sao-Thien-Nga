@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174d43">
+  <meta name="description" content="Yến Sào Thiên Nga - tinh hoa quà tặng sức khỏe.">
+  <title>Yến Sào Thiên Nga | Tinh hoa từ thiên nhiên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:#174d43; --green2:#246457; --gold:#c6a15b; --gold2:#e2c98f;
+      --cream:#f7f2e9; --paper:#fffdf9; --ink:#25352f; --muted:#78827b;
+      --line:#e9e1d4; --shadow:0 18px 50px rgba(37,53,47,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .topline{height:5px;background:linear-gradient(90deg,var(--green),var(--gold),var(--gold2),var(--green))}
+    .announcement{background:var(--green);color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.5px}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,253,249,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(233,225,212,.8)}
+    .nav{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green)}
+    .logo-slot{width:54px;height:54px;border:1.5px dashed var(--gold);border-radius:50%;display:grid;place-items:center;background:#fbf7ef;color:#9d7b3e;font-size:10px;text-align:center;line-height:1.15;flex-shrink:0}
+    .brand-name{font-family:"Playfair Display",serif;font-size:20px;font-weight:700;letter-spacing:.4px}
+    .brand-sub{font-size:9px;letter-spacing:2.1px;color:#9a8255;margin-top:3px}
+    .navlinks{display:flex;gap:28px;align-items:center}
+    .navlinks a{font-size:13px;text-decoration:none;color:#42534b;font-weight:600}
+    .navlinks a:hover{color:var(--gold)}
+    .cart-btn,.primary-btn{border:0;background:var(--green);color:white;border-radius:999px;padding:12px 18px;font-weight:700;transition:.25s;box-shadow:0 7px 18px rgba(23,77,67,.16)}
+    .cart-btn:hover,.primary-btn:hover{background:var(--gold);transform:translateY(-2px)}
+    .cart-count{display:inline-grid;place-items:center;background:var(--gold);color:#fff;border-radius:50%;width:21px;height:21px;font-size:11px;margin-left:5px}
+    .hero{overflow:hidden;position:relative;background:radial-gradient(circle at 82% 28%,rgba(226,201,143,.35),transparent 27%),linear-gradient(120deg,#f5efe3,#fffdf8 58%,#e9efe8)}
+    .hero-inner{max-width:1180px;margin:auto;padding:78px 24px 82px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px;min-height:480px}
+    .eyebrow{color:#a27f43;font-size:11px;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+    h1,h2,h3{font-family:"Playfair Display",serif}
+    h1{font-size:clamp(42px,5.2vw,66px);line-height:1.08;color:var(--green);margin:18px 0}
+    h1 span{color:var(--gold)}
+    .hero-copy{font-size:15px;line-height:1.9;color:#68756d;max-width:490px}
+    .hero-actions{display:flex;gap:13px;align-items:center;margin-top:28px;flex-wrap:wrap}
+    .outline-btn{padding:11px 18px;border:1px solid #cbb88e;border-radius:999px;color:var(--green);text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
+    .outline-btn:hover{background:#fff}
+    .hero-art{min-height:330px;position:relative;display:grid;place-items:center}
+    .hero-orbit{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#e7d5ad,#fff9ed 58%,#d9e4d9);box-shadow:inset 0 0 0 1px rgba(198,161,91,.3),0 30px 70px rgba(49,73,57,.12);display:grid;place-items:center;position:relative;animation:float 5s ease-in-out infinite}
+    .hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(174,139,75,.35);border-radius:50%;inset:18px}
+    .hero-orbit:after{inset:36px;border-style:dashed}
+    .nest-emoji{font-size:126px;filter:drop-shadow(0 14px 10px rgba(93,71,37,.18));z-index:1}
+    .spark{position:absolute;color:var(--gold);font-size:24px;animation:twinkle 2.5s ease-in-out infinite}
+    .spark.s1{top:14%;left:9%}.spark.s2{right:5%;top:23%;animation-delay:.7s}.spark.s3{bottom:10%;left:18%;animation-delay:1.2s}
+    .floating-note{position:absolute;right:0;bottom:15px;background:white;border:1px solid var(--line);border-radius:15px;padding:13px 17px;box-shadow:var(--shadow);font-size:12px;color:var(--green);font-weight:700;transform:rotate(3deg)}
+    .section{max-width:1180px;margin:auto;padding:76px 24px}
+    .section-head{text-align:center;margin-bottom:34px}
+    .section-head h2{font-size:37px;color:var(--green);margin:10px 0}
+    .section-head p{color:var(--muted);font-size:13px;margin:0}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:19px}
+    .product-card{background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:transform .28s,box-shadow .28s;position:relative}
+    .product-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+    .product-image{height:205px;background:linear-gradient(145deg,#f5eddf,#e7eee5);display:grid;place-items:center;position:relative;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:cover;display:block}
+    .image-placeholder{text-align:center;color:#9b8358;font-size:12px;line-height:1.6;padding:18px}
+    .image-placeholder b{display:block;font-size:48px;margin-bottom:5px}
+    .product-body{padding:18px}
+    .tag{display:inline-block;background:#f6f0e4;color:#9a783e;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:700}
+    .product-body h3{font-size:19px;color:var(--green);margin:12px 0 5px;min-height:48px}
+    .weight{font-size:12px;color:var(--muted)}
+    .price{font-size:19px;color:#a77e37;font-weight:700;margin:14px 0}
+    .add-btn{width:100%;padding:11px;border:1px solid var(--green);border-radius:10px;background:white;color:var(--green);font-weight:700;transition:.2s}
+    .add-btn:hover{background:var(--green);color:white}
+    .flavor-section{background:var(--cream)}
+    .flavor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:28px}
+    .flavor{background:#fff;border:1px solid #e9dfce;border-radius:14px;padding:19px 12px;text-align:center;transition:.25s}
+    .flavor:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(50,60,45,.08)}
+    .flavor .emoji{font-size:27px}.flavor strong{display:block;color:var(--green);font-size:13px;margin-top:9px}
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .story-visual{min-height:300px;border-radius:24px;background:linear-gradient(140deg,#e5eadf,#f5e8cc);display:grid;place-items:center;position:relative;overflow:hidden}
+    .story-visual .big-bird{font-size:120px;filter:drop-shadow(0 14px 10px #a99b7a55)}
+    .story-visual:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #c5a76b88;border-radius:50%}
+    .story h2{font-size:36px;color:var(--green);margin:10px 0}
+    .story p{font-size:14px;line-height:1.9;color:var(--muted)}
+    .benefits{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}
+    .benefit{font-size:12px;color:var(--green);font-weight:700}
+    .benefit:before{content:"✦";color:var(--gold);margin-right:7px}
+    .contact{background:var(--green);color:white}
+    .contact-inner{max-width:1180px;margin:auto;padding:48px 24px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .contact h2{font-size:30px;margin:0 0 8px}.contact p{color:#d5e0d9;font-size:13px;margin:0}
+    .contact .outline-btn{border-color:#d9c28d;color:white}
+    footer{background:#103b33;color:#b9c9c1;text-align:center;padding:22px;font-size:11px;letter-spacing:.5px}
+    .overlay{position:fixed;inset:0;background:rgba(14,35,29,.45);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+    .overlay.show{opacity:1;pointer-events:auto}
+    .cart-drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:#fffdf9;z-index:41;transform:translateX(105%);transition:.3s;box-shadow:-15px 0 45px #0002;display:flex;flex-direction:column}
+    .cart-drawer.show{transform:translateX(0)}
+    .drawer-head{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+    .drawer-head h3{margin:0;color:var(--green);font-size:24px}
+    .close-btn{border:0;background:#f1eadf;border-radius:50%;width:34px;height:34px;color:var(--green);font-size:19px}
+    .cart-items{padding:16px 22px;overflow:auto;flex:1}
+    .empty{text-align:center;color:var(--muted);padding:55px 15px;line-height:1.8}
+    .cart-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .cart-row strong{display:block;color:var(--green);font-size:14px}.cart-row small{color:var(--muted)}
+    .qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:white;border-radius:7px}
+    .remove{border:0;background:none;color:#a36b54;font-size:11px;padding:4px 0}
+    .drawer-foot{padding:20px 22px;border-top:1px solid var(--line)}
+    .total-line{display:flex;justify-content:space-between;font-weight:700;color:var(--green);margin-bottom:15px}
+    .checkout{width:100%;border:0;border-radius:11px;background:var(--gold);color:white;padding:14px;font-weight:700}
+    .modal{position:fixed;inset:0;background:#102d27aa;z-index:60;display:none;place-items:center;padding:16px}
+    .modal.show{display:grid}
+    .modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fffdf9;border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+    .modal-box h2{font-size:26px;color:var(--green);margin:0 0 7px}
+    .modal-box p{font-size:12px;color:var(--muted);line-height:1.6}
+    .form-grid{display:grid;gap:12px;margin-top:18px}
+    .form-grid label{font-size:12px;color:var(--green);font-weight:700}
+    .form-grid input,.form-grid textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:9px;padding:12px;background:white;outline-color:var(--gold)}
+    .form-grid textarea{min-height:70px;resize:vertical}
+    .modal-actions{display:flex;gap:10px;margin-top:17px}.modal-actions button{flex:1}
+    .secondary{border:1px solid var(--line);background:white;color:var(--green);border-radius:10px;padding:12px;font-weight:700}
+    .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,25px);opacity:0;z-index:80;background:var(--green);color:white;padding:12px 18px;border-radius:30px;font-size:13px;box-shadow:var(--shadow);transition:.3s;pointer-events:none}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .benefit-section{background:linear-gradient(135deg,#f7f2e9 0%,#eef3ed 100%)}
+    .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .benefit-card{background:rgba(255,255,255,.94);border:1px solid #e8e1d5;border-radius:18px;padding:25px 23px;min-height:190px;box-shadow:0 9px 28px rgba(37,53,47,.055);transition:transform .28s,box-shadow .28s}
+    .benefit-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .benefit-icon{width:49px;height:49px;border-radius:15px;background:#f6f0e4;display:grid;place-items:center;font-size:25px;margin-bottom:15px}
+    .benefit-card h3{font-size:19px;color:var(--green);margin:0 0 9px}
+    .benefit-card p{font-size:13px;line-height:1.8;color:#718078;margin:0}
+    .benefit-note{max-width:900px;margin:24px auto 0;padding:15px 18px;border-left:3px solid var(--gold);background:rgba(255,255,255,.68);border-radius:0 12px 12px 0;color:#6e786f;font-size:11px;line-height:1.75}
+    @media(max-width:900px){.benefit-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.benefit-grid{grid-template-columns:1fr;gap:12px}.benefit-card{min-height:0;padding:20px}.benefit-card h3{font-size:18px}.benefit-note{font-size:10px}}
+    .reveal{opacity:0;transform:translateY(20px);transition:.7s}.reveal.visible{opacity:1;transform:translateY(0)}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes twinkle{0%,100%{transform:scale(.8) rotate(0);opacity:.55}50%{transform:scale(1.25) rotate(18deg);opacity:1}}
+    @media(max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr)}.hero-inner{gap:15px}.navlinks{gap:14px}}
+    @media(max-width:650px){.nav{padding:10px 15px}.brand-name{font-size:16px}.brand-sub{font-size:8px}.logo-slot{width:44px;height:44px}.navlinks{display:none}.hero-inner{grid-template-columns:1fr;padding:55px 22px 35px;text-align:center}.hero-copy{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:270px}.hero-orbit{width:260px}.nest-emoji{font-size:95px}.floating-note{right:4%;bottom:0}.section{padding:55px 17px}.section-head h2{font-size:30px}.product-grid{gap:11px}.product-image{height:155px}.product-body{padding:13px}.product-body h3{font-size:16px;min-height:42px}.price{font-size:16px}.flavor-grid{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr;gap:25px}.story-visual{min-height:230px}.contact-inner{display:block;text-align:center}.contact-inner .outline-btn{display:inline-block;margin-top:18px}}
+  
+#flavors .flavor{cursor:pointer}
+#flavors .flavor:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+#flavor-tooltip{position:fixed;z-index:9999;background:white;color:#26352b;border:1px solid #e9dfce;border-radius:12px;box-shadow:0 12px 35px #0002;padding:16px;width:360px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;font-size:14px;line-height:1.5;text-align:left}
+#flavor-tooltip[hidden]{display:none}
+#flavor-tooltip h4{margin:0 0 8px;color:var(--green);font-size:16px}
+#flavor-tooltip p{margin:8px 0 3px;font-weight:bold}
+#flavor-tooltip ul{margin:4px 0 8px;padding-left:19px}
+#flavor-tooltip li{margin:4px 0}
+#flavor-tooltip small{display:block;color:#666;font-size:11px;border-top:1px solid #eee;padding-top:8px}
+
+    .hero-orbit{overflow:hidden;background:#fff}.hero-orbit:before,.hero-orbit:after{display:none}.hero-orbit .hero-logo{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}.hero-orbit .spark{display:none}
+
+.contact-phones{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 20px;padding:8px 12px;font-size:13px;line-height:1.5}.contact-phones a{color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}.contact-phones a:hover,.contact-phones a:focus-visible{text-decoration:underline}header .contact-phones{background:#103b33;color:#fff}footer .contact-phones{color:#fff;padding:10px 0 16px;font-size:14px}@media(max-width:650px){.contact-phones{font-size:12px;gap:4px 12px}}
+</style>
+</head>
+<body>
+  <div class="topline"></div>
+  <div class="announcement">✦ TRAO TINH HOA SỨC KHỎE – GỬI TRỌN YÊU THƯƠNG ✦</div>
+  <header>
+    <div class="contact-phones" aria-label="Liên hệ đặt hàng"><span>☎ Liên hệ đặt hàng:</span><a href="tel:0966879493">Phú: 0966 879 493</a><a href="tel:0974448614">Loan: 097 444 8614</a></div>
+    <nav class="nav">
+      <a class="brand" href="#home">
+        <div class="logo-slot">VỊ TRÍ<br>LOGO</div>
+        <div><div class="brand-name">Yến Sào THIÊN NGA</div><div class="brand-sub">NATURAL • PREMIUM • CARE</div></div>
+      </a>
+      <div class="navlinks"><a href="#home">Trang chủ</a><a href="#products">Sản phẩm</a><a href="#flavors">Hương vị</a><a href="#benefits">Công dụng</a><a href="#about">Về chúng tôi</a></div>
+      <button class="cart-btn" id="openCart">Giỏ hàng <span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="reveal">
+          <div class="eyebrow">Tinh hoa từ thiên nhiên</div>
+          <h1>Món quà sức khỏe<br><span>trao gửi yêu thương</span></h1>
+          <p class="hero-copy">Yến Sào Thiên Nga mang đến những sản phẩm yến được tuyển chọn chỉn chu, phù hợp để chăm sóc bản thân và dành tặng những người thân yêu.</p>
+          <div class="hero-actions"><a class="primary-btn" href="#products" style="text-decoration:none">Khám phá sản phẩm ✨</a><a class="outline-btn" href="#about">Khám phá Thiên Nga</a></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-orbit"><img class="hero-logo" src="/images/hero_logo.png" alt="Yến Sào Thiên Nga"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span></div>
+          <div class="floating-note">♡ Chăm sóc từ tâm</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head reveal"><div class="eyebrow">Bộ sưu tập Thiên Nga</div><h2>Sản phẩm nổi bật</h2><p>Lựa chọn sản phẩm phù hợp với nhu cầu chăm sóc sức khỏe của bạn</p></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="flavor-section" id="flavors">
+      <div class="section">
+        <div class="section-head reveal"><div class="eyebrow">Hương vị yêu thích</div><h2>Yến chưng tươi – 50.000đ / hũ</h2><p>Năm hương vị thơm ngon để bạn lựa chọn mỗi ngày</p></div>
+        <div class="flavor-grid">
+          <div class="flavor reveal"><img src="/images/gung_hatchia.png" alt="Gừng hạt chia" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;display:block"><strong>Gừng hạt chia</strong></div>
+          <div class="flavor reveal"><img src="/images/thap_cam.png" alt="Táo đỏ nhãn sen" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;display:block"><strong>Táo đỏ nhãn sen</strong></div>
+          <div class="flavor reveal"><img src="/images/la_dua.jpeg" alt="Lá dứa" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;display:block"><strong>Lá dứa</strong></div>
+          <div class="flavor reveal"><img src="/images/dong_trung.jpeg" alt="Đông trùng hạ thảo" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;display:block"><strong>Đông trùng hạ thảo</strong></div>
+          <div class="flavor reveal"><img src="/images/saffron.jpeg" alt="Saffron" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;display:block"><strong>Saffron</strong></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="benefit-section" id="benefits">
+      <div class="section">
+        <div class="section-head reveal">
+          <div class="eyebrow">Tìm hiểu về yến sào</div>
+          <h2>Công dụng & giá trị dinh dưỡng</h2>
+          <p>Thêm một lựa chọn dinh dưỡng đa dạng vào thực đơn chăm sóc bản thân và gia đình</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card reveal"><div class="benefit-icon">💪</div><h3>Bổ sung dưỡng chất</h3><p>Yến sào có chứa protein và một số axit amin. Thành phần dinh dưỡng thực tế có thể thay đổi tùy nguyên liệu và cách chế biến.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon">🥣</div><h3>Đa dạng thực đơn</h3><p>Có thể dùng yến như một món ăn bổ sung, kết hợp cùng chế độ ăn uống cân đối và đa dạng mỗi ngày.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon">🎁</div><h3>Món quà quan tâm</h3><p>Sản phẩm yến được đóng gói chỉn chu là một gợi ý quà tặng ý nghĩa dành cho người thân, bạn bè và đối tác.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon">🍯</div><h3>Thưởng thức tiện lợi</h3><p>Yến chưng sẵn theo hũ giúp bạn dễ dàng lựa chọn khẩu phần và thưởng thức khi phù hợp với lịch sinh hoạt.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon">🌿</div><h3>Nhiều cách kết hợp</h3><p>Có thể chế biến cùng các nguyên liệu như gừng, hạt chia hoặc lá dứa để tạo hương vị phong phú theo sở thích.</p></article>
+          <article class="benefit-card reveal"><div class="benefit-icon">🤍</div><h3>Chăm sóc cân bằng</h3><p>Yến sào nên được xem là một phần của thực đơn đa dạng, không thay thế bữa ăn đầy đủ hay lối sống lành mạnh.</p></article>
+        </div>
+        <p class="benefit-note reveal"><strong>Lưu ý:</strong> Yến sào là thực phẩm, không phải thuốc và không có tác dụng thay thế thuốc chữa bệnh. Hiện chưa đủ bằng chứng lâm sàng chất lượng cao để khẳng định yến sào có thể phòng ngừa hoặc điều trị bệnh. Người có tiền sử dị ứng với yến sào không nên sử dụng; trẻ nhỏ, phụ nữ mang thai hoặc người đang có bệnh lý nên tham khảo ý kiến chuyên gia y tế trước khi dùng.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="story">
+        <div class="story-visual reveal"><span class="big-bird">🦢</span></div>
+        <div class="reveal"><div class="eyebrow">Yến Sào Thiên Nga</div><h2>Trao món ngon – gửi chân tình</h2><p>Chúng tôi tin rằng món quà ý nghĩa nhất là món quà thể hiện sự quan tâm. Thiên Nga mong muốn đồng hành cùng bạn trong những lựa chọn chăm sóc sức khỏe và những dịp trao gửi yêu thương.</p><div class="benefits"><span class="benefit">Tư vấn tận tâm</span><span class="benefit">Đóng gói chỉn chu</span><span class="benefit">Đặt hàng tiện lợi</span></div></div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="contact-inner"><div><h2>Chọn quà sức khỏe hôm nay</h2><p>Thêm sản phẩm vào giỏ hàng và gửi thông tin đặt hàng nhanh chóng.</p></div><a class="outline-btn" href="#products">Mua sắm ngay →</a></div>
+    </section>
+  </main>
+  <footer><div class="contact-phones" aria-label="Điện thoại liên hệ"><span>Liên hệ:</span><a href="tel:0966879493">Phú: 0966 879 493</a><a href="tel:0974448614">Loan: 097 444 8614</a></div>© <span id="year"></span> Yến Sào THIÊN NGA. ALL RIGHTS RESERVED.<div style="margin-top:8px"><a href="/admin" style="color:#b9c9c1;text-decoration:none">Quản trị cửa hàng</a></div></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng">
+    <div class="drawer-head"><h3>Giỏ hàng của bạn</h3><button class="close-btn" id="closeCart" aria-label="Đóng">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-foot"><div class="total-line"><span>Tổng cộng</span><span id="cartTotal">0đ</span></div><button class="checkout" id="checkoutBtn">Tiến hành đặt hàng</button></div>
+  </aside>
+
+  <div class="modal" id="orderModal">
+    <div class="modal-box">
+      <h2>Thông tin đặt hàng</h2><p>Vui lòng để lại thông tin. Website sẽ tạo nội dung đơn hàng để bạn sao chép và gửi cho cửa hàng.</p>
+      <form id="orderForm" class="form-grid">
+        <label>Họ và tên *<input name="customer" required placeholder="Nhập họ tên"></label>
+        <label>Số điện thoại *<input name="phone" required type="tel" placeholder="Nhập số điện thoại"></label>
+        <label>Địa chỉ nhận hàng<input name="address" placeholder="Số nhà, đường, phường/xã..."></label>
+        <label>Ghi chú<textarea name="note" placeholder="Thời gian nhận hàng hoặc yêu cầu khác"></textarea></label>
+        <div class="modal-actions"><button type="button" class="secondary" id="cancelOrder">Quay lại</button><button class="checkout" type="submit">Tạo đơn hàng</button></div>
+      </form>
+      <p id="orderError" role="status" style="color:#9b5144" hidden></p>
+      <div id="orderResult" style="display:none;margin-top:16px"><p><b>Đơn hàng đã được lưu tại cửa hàng.</b> Bạn có thể sao chép nội dung và liên hệ Zalo để trao đổi thêm.</p><textarea id="orderText" style="width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:10px"></textarea><button class="checkout" id="copyOrder" style="margin-top:10px">Sao chép đơn hàng</button><p><a class="secondary" href="https://zalo.me/0966879493" target="_blank" rel="noopener">Zalo Phú</a> <a class="secondary" href="https://zalo.me/0974448614" target="_blank" rel="noopener">Zalo Loan</a></p><button class="secondary" id="doneOrder">Đóng</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    let products = [];
+    let cart = [];
+    try {
+      const storedCart = JSON.parse(localStorage.getItem("thiennga_cart") || "[]");
+      if (Array.isArray(storedCart)) {
+        cart = storedCart.filter(item => item && typeof item.id === "string" &&
+          typeof item.flavor === "string" && Number.isInteger(item.qty) && item.qty > 0);
+      }
+    } catch {}
+    let pendingOrder = null;
+    let productsRequest = 0;
+    let toastTimer;
+    const money = n => new Intl.NumberFormat("vi-VN").format(n) + "đ";
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => (
+      {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]
+    ));
+    const grid = document.getElementById("productGrid");
+    const cartItems = document.getElementById("cartItems");
+    const checkout = document.getElementById("checkoutBtn");
+    const form = document.getElementById("orderForm");
+    const orderError = document.getElementById("orderError");
+    const findProduct = id => products.find(p => p.id === id);
+
+    function stockLimit(product, flavor) {
+      if (!product?.in_stock) return 0;
+      return Math.min(999, Number(product.available_by_flavor?.[flavor]) || 0);
+    }
+
+    function renderProducts() {
+      const selections = new Map([...grid.querySelectorAll("select[data-flavor]")]
+        .map(select => [select.dataset.flavor, select.value]));
+      grid.innerHTML = products.map(p => {
+        const lastFlavor = selections.get(p.id);
+        const selected = p.flavors.includes(lastFlavor) ? lastFlavor :
+          (p.flavors.find(f => stockLimit(p, f)) || p.flavors[0] || "");
+        const available = stockLimit(p, selected) > 0;
+        return `
+        <article class="product-card reveal">
+          <div class="product-image">
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <div class="image-placeholder" style="display:none"><b>${esc(p.emoji)}</b>Chỗ đặt ảnh sản phẩm<br><small>${esc(p.weight)}</small></div>
+          </div>
+          <div class="product-body"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><div class="weight">${esc(p.weight)}</div><div class="price">${money(p.price)}</div>
+          ${p.flavors.length ? `<select id="flavor-${esc(p.id)}" data-flavor="${esc(p.id)}" aria-label="Hương vị ${esc(p.name)}" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px;background:#fff;color:var(--green)">${p.flavors.map(f => `<option value="${esc(f)}" ${f === selected ? "selected" : ""}>${esc(f)}${!stockLimit(p, f) && p.in_stock ? " · Hết hàng" : ""}</option>`).join("")}</select>` : ""}
+          <button class="add-btn" data-add="${esc(p.id)}" ${available ? "" : 'disabled style="background:#777;cursor:not-allowed;opacity:0.8"'}>${available ? "＋ Thêm vào giỏ" : "Hết hàng"}</button></div>
+        </article>`;
+      }).join("");
+      observeReveal();
+    }
+
+    grid.addEventListener("change", e => {
+      if (!e.target.matches("select[data-flavor]")) return;
+      const button = e.target.parentElement.querySelector("[data-add]");
+      const available = stockLimit(findProduct(button.dataset.add), e.target.value) > 0;
+      button.disabled = !available;
+      button.textContent = available ? "＋ Thêm vào giỏ" : "Hết hàng";
+      button.style.cssText = available ? "" : "background:#777;cursor:not-allowed;opacity:0.8";
+    });
+
+    grid.addEventListener("click", e => {
+      const button = e.target.closest("[data-add]");
+      if (!button) return;
+      if (pendingOrder) return showToast("Vui lòng thử gửi lại đơn hàng đang chờ xác nhận.");
+      const id = button.dataset.add;
+      const product = findProduct(id);
+      const flavor = document.getElementById("flavor-" + id)?.value || "";
+      const item = cart.find(x => x.id === id && x.flavor === flavor);
+      if ((item?.qty || 0) >= stockLimit(product, flavor)) return showToast("Đã đạt số lượng có thể đặt cho sản phẩm này.");
+      if (!item && cart.length >= 50) return showToast("Mỗi đơn hàng có thể có tối đa 50 dòng sản phẩm.");
+      if (item) item.qty++;
+      else cart.push({key: id + "|" + flavor, id, flavor, qty: 1});
+      persist();
+      showToast("Đã thêm sản phẩm vào giỏ hàng ✨");
+    });
+
+    cartItems.addEventListener("click", e => {
+      const button = e.target.closest("button[data-action]");
+      if (!button || pendingOrder) return;
+      const index = Number(button.closest("[data-cart-index]").dataset.cartIndex);
+      const item = cart[index];
+      if (button.dataset.action === "add") {
+        if (item.qty >= stockLimit(findProduct(item.id), item.flavor)) return;
+        item.qty++;
+      } else if (button.dataset.action === "remove" || item.qty === 1) {
+        cart.splice(index, 1);
+      } else {
+        item.qty--;
+      }
+      persist();
+    });
+
+    function persist() {
+      try { localStorage.setItem("thiennga_cart", JSON.stringify(cart)); } catch {}
+      renderCart();
+    }
+
+    function cartCanCheckout() {
+      return cart.length > 0 && cart.length <= 50 &&
+        cart.every(item => item.qty <= stockLimit(findProduct(item.id), item.flavor));
+    }
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.reduce((total, item) => total + item.qty, 0);
+      cartItems.innerHTML = cart.map((item, index) => {
+        const p = findProduct(item.id);
+        const limit = stockLimit(p, item.flavor);
+        const warning = item.qty > limit ? `<small style="color:#9b5144">${limit ? "Có thể đặt tối đa " + limit : "Hết hàng"}</small>` : "";
+        return `<div class="cart-row" data-cart-index="${index}"><div><strong>${esc(p?.name || "Sản phẩm")}</strong><small>${esc(p?.weight)}${item.flavor ? " • " + esc(item.flavor) : ""}</small>${warning}<div class="qty"><button data-action="subtract" aria-label="Giảm số lượng" ${pendingOrder ? "disabled" : ""}>−</button><b>${item.qty}</b><button data-action="add" aria-label="Tăng số lượng" ${pendingOrder || item.qty >= limit ? "disabled" : ""}>＋</button></div><button class="remove" data-action="remove" ${pendingOrder ? "disabled" : ""}>Xóa sản phẩm</button></div><b style="color:#a77e37;white-space:nowrap">${money((p?.price || 0) * item.qty)}</b></div>`;
+      }).join("") || '<div class="empty"><div style="font-size:45px">🛍️</div>Giỏ hàng đang trống.<br>Hãy chọn món quà sức khỏe bạn yêu thích nhé!</div>';
+      document.getElementById("cartTotal").textContent = money(cart.reduce((total, item) => total + (findProduct(item.id)?.price || 0) * item.qty, 0));
+      checkout.disabled = !pendingOrder && !cartCanCheckout();
+      checkout.style.opacity = checkout.disabled ? .5 : 1;
+    }
+    const drawer=document.getElementById("cartDrawer"),overlay=document.getElementById("overlay");
+    function openCart(){drawer.classList.add("show");overlay.classList.add("show")}
+    function closeCart(){drawer.classList.remove("show");overlay.classList.remove("show")}
+    document.getElementById("openCart").onclick=openCart;document.getElementById("closeCart").onclick=closeCart;overlay.onclick=closeCart;
+    const modal=document.getElementById("orderModal");
+    checkout.onclick=()=>{if(pendingOrder || cartCanCheckout()){closeCart();modal.classList.add("show")}};
+    document.getElementById("cancelOrder").onclick=()=>modal.classList.remove("show");
+    document.getElementById("doneOrder").onclick=()=>{modal.classList.remove("show");form.reset();form.style.display="";document.getElementById("orderResult").style.display="none"};
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const button = form.querySelector('[type="submit"]');
+      if (button.disabled) return;
+      if (!pendingOrder && !cartCanCheckout()) {
+        modal.classList.remove("show");
+        openCart();
+        showToast("Vui lòng kiểm tra số lượng trong giỏ hàng.");
+        return;
+      }
+      if (!pendingOrder) {
+        pendingOrder = {
+          ...Object.fromEntries(new FormData(form)),
+          request_id: Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, "0")).join(""),
+          items: cart.map(({id, flavor, qty}) => ({id, flavor, qty}))
+        };
+      }
+      button.disabled = true;
+      orderError.hidden = true;
+      form.querySelectorAll("input, textarea").forEach(field => { field.readOnly = true; });
+      let status;
+      try {
+        const response = await fetch("/api/orders", {
+          method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(pendingOrder)
+        });
+        status = response.status;
+        if (!response.ok && status < 500) pendingOrder = null;
+        const data = await response.json();
+        if (!response.ok) {
+          throw Error(typeof data.detail === "string" ? data.detail : "Vui lòng kiểm tra thông tin đơn hàng.");
+        }
+        pendingOrder = null;
+        document.getElementById("orderText").value = data.message;
+        form.style.display = "none";
+        document.getElementById("orderResult").style.display = "block";
+        cart = [];
+        persist();
+        loadProducts();
+      } catch (error) {
+        if (status === 400 || status === 409) await loadProducts();
+        if (!pendingOrder && (status === 409 || !cartCanCheckout())) {
+          modal.classList.remove("show");
+          openCart();
+          showToast(error.message);
+        } else {
+          orderError.textContent = pendingOrder ? "Chưa xác nhận được đơn hàng. Vui lòng thử gửi lại cùng đơn." : error.message;
+          orderError.hidden = false;
+        }
+      } finally {
+        button.disabled = false;
+        form.querySelectorAll("input, textarea").forEach(field => { field.readOnly = !!pendingOrder; });
+        renderCart();
+      }
+    };
+    document.getElementById("copyOrder").onclick=async()=>{const t=document.getElementById("orderText");try{await navigator.clipboard.writeText(t.value);showToast("Đã sao chép nội dung đơn hàng")}catch(e){t.select();document.execCommand("copy");showToast("Đã sao chép nội dung đơn hàng")}};
+    function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+    function observeReveal(){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal:not(.visible)").forEach(el=>io.observe(el))}
+    document.getElementById("year").textContent=new Date().getFullYear();
+    async function loadProducts(){
+      const request = ++productsRequest;
+      try {
+        const response = await fetch('/api/products', {cache:'no-store'});
+        if(!response.ok) throw new Error('Không tải được danh sách sản phẩm');
+        const updated = await response.json();
+        if (request !== productsRequest) return;
+        if (JSON.stringify(updated) !== JSON.stringify(products) || !grid.querySelector(".product-card")) {
+          products = updated;
+          renderProducts();
+        }
+        if (!pendingOrder) {
+          const previousCount = cart.length;
+          cart = cart.filter(item => {
+            const p = findProduct(item.id);
+            return p?.selling_enabled && (p.flavors.length ? p.flavors.includes(item.flavor) : item.flavor === "");
+          });
+          if (cart.length < previousCount) showToast("Giỏ hàng đã cập nhật: sản phẩm không còn bán");
+        }
+        persist();
+      } catch (error) {
+        if (request !== productsRequest) return;
+        if (!products.length) grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#9b5144">Không thể tải sản phẩm. Vui lòng kiểm tra máy chủ.</p>';
+        console.error(error);
+      }
+    }
+    loadProducts();
+    // Đồng bộ sản phẩm giữa các thiết bị đang mở website.
+    setInterval(loadProducts, 15000);
+  </script>
+<div id="flavor-tooltip" role="tooltip" hidden></div>
+<script>
+(()=>{
+const info={"Gừng hạt chia": ["Gừng:", "Giảm đầy hơi, buồn nôn", "Chống viêm, chống oxy hoá", "Làm ấm cơ thể", "Hạt chia:", "Hỗ trợ tiêu hoá, giảm táo bón", "Tạo cảm giác no lâu", "Ổn định đường huyết và bổ sung dưỡng chất"], "Lá dứa": ["Hỗ trợ kiểm soát đường huyết", "Giảm đau nhức & kháng viêm", "Thư giãn, giải cảm & tiêu hoá", "Chăm sóc da & tóc ngoài da"], "Saffron": ["Cải thiện tâm trạng và giấc ngủ", "Chống oxy hoá và làm đẹp da", "Giảm khó chịu chu kỳ kinh nguyệt", "Hỗ trợ tiêu hoá và kiểm soát cân nặng"], "Đông trùng hạ thảo": ["Giảm mệt mỏi, hỗ trợ sức bền", "Tăng cường miễn dịch và chống oxy hoá", "Hỗ trợ hô hấp, gan, thận và sinh lý", "Hỗ trợ chuyển hoá (đường huyết, mỡ máu, viêm)"], "Táo đỏ nhãn sen": ["Táo tàu (táo đỏ): Bổ khí huyết, hỗ trợ tiêu hóa, giảm căng thẳng và cung cấp chất chống oxy hóa giúp làm chậm lão hóa.", "Kỷ tử: Bổ can thận, hỗ trợ sáng mắt, tăng cường đề kháng, chống oxy hóa và giảm mệt mỏi.", "Nhãn nhục (long nhãn): Dưỡng huyết, an thần, cải thiện tình trạng hay quên hoặc ngủ kém do suy nhược.", "Hạt sen: Kiện tỳ, dưỡng tâm, giúp dễ ngủ và giảm cảm giác hồi hộp, bứt rứt."]};
+const tip=document.getElementById('flavor-tooltip');
+let active=null, timer;
+function hide(){clearTimeout(timer);tip.hidden=true;if(active)active.removeAttribute('aria-describedby');active=null;}
+function position(){if(!active)return;const r=active.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(12,Math.min(r.left+(r.width-w)/2,innerWidth-w-12))+'px';tip.style.top=Math.max(12,Math.min(r.bottom+8+h<=innerHeight-12?r.bottom+8:r.top-h-8,innerHeight-h-12))+'px';}
+function show(el){clearTimeout(timer);if(active&&active!==el)active.removeAttribute('aria-describedby');active=el;tip.replaceChildren();const name=el.querySelector('strong').textContent;const title=document.createElement('h4');title.textContent=name;tip.append(title);let ul;for(const line of info[name]){if(line==='Gừng:'||line==='Hạt chia:'){const p=document.createElement('p');p.textContent=line;tip.append(p);ul=null;}else{if(!ul){ul=document.createElement('ul');tip.append(ul);}const li=document.createElement('li');li.textContent=line;ul.append(li);}}const note=document.createElement('small');note.textContent='Thông tin tham khảo về nguyên liệu; hiệu quả chưa được xác nhận cho sản phẩm này, không thay thế tư vấn y tế.';tip.append(note);tip.hidden=false;el.setAttribute('aria-describedby',tip.id);position();}
+function later(){clearTimeout(timer);timer=setTimeout(hide,180);}
+for(const el of document.querySelectorAll('#flavors .flavor-grid .flavor')){el.tabIndex=0;el.addEventListener('mouseenter',()=>show(el));el.addEventListener('mouseleave',later);el.addEventListener('focus',()=>show(el));el.addEventListener('blur',later);el.addEventListener('click',()=>show(el));}
+tip.addEventListener('mouseenter',()=>clearTimeout(timer));tip.addEventListener('mouseleave',later);document.addEventListener('pointerdown',e=>{if(active&&!active.contains(e.target)&&!tip.contains(e.target))hide();});document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});window.addEventListener('resize',position);window.addEventListener('scroll',hide,{passive:true});
+})();
+</script></body>
+</html>
